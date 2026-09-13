@@ -80,6 +80,38 @@ test("T0 companion: isolated windows, interaction, validated IPC and persistence
         () => getComputedStyle(document.documentElement).backgroundColor,
       ),
     ).toBe("rgba(0, 0, 0, 0)");
+    await app.evaluate(({ screen, BrowserWindow }) => {
+      screen.getCursorScreenPoint = () => {
+        const bounds = BrowserWindow.getAllWindows()
+          .find((win) => win.isAlwaysOnTop())!
+          .getBounds();
+        return { x: bounds.x - 1000, y: bounds.y - 1000 };
+      };
+    });
+    await expect
+      .poll(async () =>
+        Number(await cat.locator(".cat-pupils").getAttribute("data-gaze-x")),
+      )
+      .toBeLessThan(-0.5);
+    await app.evaluate(({ screen, BrowserWindow }) => {
+      screen.getCursorScreenPoint = () => {
+        const bounds = BrowserWindow.getAllWindows()
+          .find((win) => win.isAlwaysOnTop())!
+          .getBounds();
+        return { x: bounds.x + 1000, y: bounds.y + 1000 };
+      };
+    });
+    await expect
+      .poll(async () =>
+        Number(await cat.locator(".cat-pupils").getAttribute("data-gaze-x")),
+      )
+      .toBeGreaterThan(0.5);
+    await page.evaluate(() => window.api.action("pause"));
+    await expect(cat.locator(".cat-pupils")).toHaveAttribute(
+      "data-gaze-x",
+      "0",
+    );
+    await page.evaluate(() => window.api.action("resume"));
     await cat.evaluate(async () => {
       await window.api.drag({ phase: "start", screenX: 10, screenY: 10 });
       await window.api.drag({ phase: "end", screenX: 50, screenY: 50 });

@@ -1,4 +1,5 @@
 # Architecture
+
 For contributors: the implemented T0 companion and its trust boundaries.
 
 Status: Active · Last updated: 2026-09-13
@@ -19,6 +20,9 @@ flowchart TB
  Idle[OS idle time] --> Timers[Bounded timers]
  Timers --> State[Pure T0 transitions]
  State --> Bridge
+ Cursor[OS cursor position, memory only] --> Gaze[Main: normalize and deduplicate]
+ Gaze -->|typed direction only| Bridge
+ Bridge --> Cat
 ```
 
 ```mermaid
@@ -42,5 +46,12 @@ Pausing resets to idle and suppresses state transitions and nudges. The state te
 
 Sources: src/main/{index,windows,storage,timers,validation}.ts; src/shared/state/catMachine.ts; src/preload/index.ts; src/renderer/companion/Cat.tsx.
 
+## Requested cursor interaction — pending validation
+
+D22 in [gap decisions](GAPS_AND_DECISIONS.md) proposes main-process `screen.getCursorScreenPoint()` polling every 50 ms only while awake, unpaused, and visible. A new typed gaze channel carries normalized direction only to the companion, where bounded CSS pupil transforms follow it. Pause and sleep reset pupils to neutral. Raw positions are never logged or stored; this design uses no input hook, screenshot, or model. This describes the approved scope, not a claim that implementation and lifecycle checks have passed.
+
+Cursor implementation: src/main/gaze.ts, src/shared/gaze.ts, src/renderer/companion/Cat.tsx. Electron returns device-independent cursor coordinates: https://www.electronjs.org/docs/latest/api/screen#screengetcursorscreenpoint. No raw cursor position crosses IPC or is stored.
+
 ## Not filled in
-Capture sequence: TODO(src/main/capture/canCapture.ts), after the T0 trial and safety implementation. Focused-app detection, provider setup, tray, login launch and release packaging remain deferred.
+
+Capture sequence: TODO(src/main/capture/canCapture.ts), after safety implementation and real-platform validation. The lead waived the week-long waiting prerequisite in D21; privacy, hardware, and signing checkpoints remain. Focused-app detection, provider setup, tray, login launch and release packaging remain deferred.

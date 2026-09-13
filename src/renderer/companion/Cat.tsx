@@ -1,6 +1,11 @@
+import { useEffect, useState, type CSSProperties } from "react";
+import { CONFIG } from "../../shared/config";
+import type { Gaze } from "../../shared/ipc";
 import type { CatState } from "../../shared/ipc";
 
 export function Cat({ state }: { state: CatState }) {
+  const [gaze, setGaze] = useState<Gaze>({ x: 0, y: 0 });
+  useEffect(() => window.api.subscribeGaze(setGaze), []);
   return (
     <svg
       className={`cat cat--${state}`}
@@ -19,7 +24,22 @@ export function Cat({ state }: { state: CatState }) {
         d="M67 51 L79 59 L69 64 Z M103 54 L109 51 L110 65 Z"
       />
       <g className="cat-eyes">
-        <path d="M69 78 L70 83 M100 78 L101 83" />
+        <ellipse className="cat-eye-white" cx="70" cy="81" rx="5" ry="6" />
+        <ellipse className="cat-eye-white" cx="101" cy="81" rx="5" ry="6" />
+        <g
+          className="cat-pupils"
+          data-gaze-x={gaze.x}
+          data-gaze-y={gaze.y}
+          style={
+            {
+              transform: `translate(${gaze.x * CONFIG.gazePupilX}px, ${gaze.y * CONFIG.gazePupilY}px)`,
+              "--gaze-duration": `${CONFIG.gazeTransitionMs}ms`,
+            } as CSSProperties
+          }
+        >
+          <ellipse cx="70" cy="81" rx="1.8" ry="3" />
+          <ellipse cx="101" cy="81" rx="1.8" ry="3" />
+        </g>
       </g>
       <g className="cat-closed-eyes">
         <path d="M65 81 Q70 85 75 81 M96 81 Q101 85 106 81" />

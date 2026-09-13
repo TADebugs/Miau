@@ -1,15 +1,17 @@
-# T0 testing and trial
-For the lead and collaborator: verification of the local companion before model work.
+# T0 testing
+
+For the lead and collaborator: verification of the local companion and remaining human checkpoints.
 
 Status: Active · Last updated: 2026-09-13
 
 Run `npm run typecheck`, `npm run lint`, `npm test`, and `scripts/verify-m2.sh` on macOS with a graphical session. M1/M2 scripts share integration checks but explicitly report different human checkpoints. `verify-m0.sh` checks the current build; the historical one-visible-window M0 assertion is retained in PR #1's commit history.
 
-Automated: exhaustive T0 state transitions; input validators; display clamping; atomic settings round-trip and invalid-file handling; real Electron window security flags; pause/resume; reminder toggle; denied malformed/unauthorized IPC; greeting; native position/settings across restart; transparent companion root.
+Automated: exhaustive T0 state transitions; input validators; display clamping; atomic settings round-trip and invalid-file handling; real Electron window security flags; pause/resume; reminder toggle; denied malformed/unauthorized IPC; greeting; native position/settings across restart; transparent companion root; bounded gaze math; paused/sleeping/hidden sampling suppression; single sampler registration; left/right pupil motion and pause neutralization.
 
 The Electron test uses an isolated temporary user-data directory. UI-only screenshots of the test app are written to /private/tmp for visual inspection; this is test tooling, not a product screen-capture path. The product has no capture code.
 
 ## Human checkpoints — not claimed passed
+
 - [ ] Drag the cat with a physical mouse; click another app through the surrounding transparent area.
 - [ ] Check the cat is absent from Dock/app switcher; console can be reopened by right-click.
 - [ ] Leave the machine idle for five minutes; cat sleeps, then wakes within the 15-second polling interval after activity.
@@ -17,9 +19,12 @@ The Electron test uses an isolated temporary user-data directory. UI-only screen
 - [ ] Enable nudges, work uninterrupted for 50 minutes, dismiss; confirm maximum one per hour.
 - [ ] Unplug a monitor while the cat is on it; confirm recovery to a visible work area.
 - [ ] Inspect dark mode, reduced motion and different display scale factors.
-- [ ] Live with T0 for approximately one week before adding any model.
+- [ ] Physically check cursor-following pupils across screen edges and display scales; confirm neutral eyes on pause/sleep and no gaze polling while hidden.
+
+The lead waived the approximately week-long prerequisite under D21 in [gap decisions](GAPS_AND_DECISIONS.md). The old schedule is historical; no trial is claimed completed. D22 automated validation passes; physical cursor interaction remains a human checkpoint.
 
 Record dates, annoyance/bug observations and whether the cat remains worth keeping. Do not create productivity logs or scores. Capture permission flows and signing are separate future human checkpoints.
 
 ## Not filled in
-Week-long trial results, real monitor/permission QA, measured idle memory/CPU baseline and release readiness remain pending. A mock or unit test does not substitute for these observations.
+
+Real monitor/permission QA, cursor interaction validation, measured idle memory/CPU baseline and release readiness remain pending. No week-long trial results are available; D21 removes that waiting requirement. A mock or unit test does not substitute for these observations.

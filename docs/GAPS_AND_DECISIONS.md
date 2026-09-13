@@ -2,7 +2,9 @@
 
 For the lead and reviewers: explicit reconciliation of the supplied plans under the latest instruction to resolve gaps and begin.
 
-Status: Active · Last updated: 2026-09-12
+Status: Active · Last updated: 2026-09-13
+
+Latest authority: the lead explicitly instructed us to ignore the timeline, expedite delivery, and add cursor-following eyes. D21 supersedes earlier waiting-period requirements; D22 records the requested interaction pending implementation validation. This does not record a completed trial or waive privacy, hardware, or signing checks.
 
 This record supersedes conflicting passages only as specified below. PRD exclusions and lead-owned signing remain fixed. Decisions are provisional and reviewable; no human acceptance is fabricated.
 
@@ -38,7 +40,11 @@ This record supersedes conflicting passages only as specified below. PRD exclusi
 - **Review fixes:** startup errors, window readiness, transparent root painting, formatter-sensitive test, and array-valued drag phases were corrected. Tests now explicitly reject malformed drag phases. Main modules are split to stay within the 250-line guideline.
 - **Environment:** iCloud dataless files and low disk space prevented initial checks. Verification used /private/tmp/miau-build. Only task-generated duplicate dependencies were cleaned. The lead's .DS_Store change was never staged.
 
+## Latest-authority amendments — 2026-09-13
+
+- **D21 — Timeline waiver:** the lead's latest instruction to ignore the timeline and deliver as soon as possible supersedes the week-long T0 prerequisite in D02, D05, D15 and the supplied milestone schedule. Model implementation may proceed when its safety prerequisites are implemented and verified; elapsed trial time is no longer a gate. Earlier entries remain historical decisions, superseded on this point. No week-long trial is claimed completed. Physical interaction, display/idle behavior, real capture permission and privacy checks, and lead-owned signing/release checkpoints remain required where applicable. PR descriptions and review comments should cite D21 wherever they amend the old waiting requirement.
+- **D22 — Cursor-following eyes (implemented):** implement a T0 visual response using main-process `screen.getCursorScreenPoint()` at a configured 50 ms interval only while the companion is awake, unpaused, and visible. Send only normalized direction through a new typed gaze channel with the existing sender/subscription boundaries. The renderer applies bounded CSS pupil transforms; pause and sleep return the pupils to neutral. Do not log or persist raw cursor positions, use input hooks, capture screenshots, or call a model. This is a narrowly scoped cursor-position interaction explicitly requested by the lead, not activity surveillance. Validation: 72 unit tests plus Electron E2E pass, covering normalization, pause/sleep/hidden read suppression, duplicate-sampler regression, directional pupil updates and pause neutralization. Reviewer found duplicate startup registrations in persistence callbacks; removed, leaving exactly one sampler cleared on quit. Physical cursor feel remains a human check. PR descriptions and review comments should cite D22 at the relevant IPC, timer, and pupil-rendering changes.
+
 ## Not filled in
 
 Empirical costs, final model IDs/pricing, capture API feasibility, real permissions, memory budget, final release criteria, signing execution, ADR Decision text, threat-model accepted risks and PRIVACY.md remain unavailable or lead-owned. TODO paths are not implemented claims.
-

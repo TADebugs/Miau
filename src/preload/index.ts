@@ -1,6 +1,12 @@
 import { contextBridge, ipcRenderer } from "electron";
-import { CHANNELS, type Api, type Status } from "../shared/ipc";
+import { CHANNELS, type Api, type Status, type Gaze } from "../shared/ipc";
 const api: Api = {
+  subscribeGaze: (callback) => {
+    const listener = (_event: Electron.IpcRendererEvent, gaze: Gaze) =>
+      callback(gaze);
+    ipcRenderer.on(CHANNELS.gaze, listener);
+    return () => ipcRenderer.removeListener(CHANNELS.gaze, listener);
+  },
   status: () => ipcRenderer.invoke(CHANNELS.status),
   action: (action) => ipcRenderer.invoke(CHANNELS.action, action),
   drag: (value) => ipcRenderer.invoke(CHANNELS.drag, value),

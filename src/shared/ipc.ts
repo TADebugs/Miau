@@ -5,7 +5,12 @@ export const CHANNELS = {
   drag: "miau:drag",
   hitTest: "miau:hit-test",
   changed: "miau:changed",
+  gaze: "miau:gaze",
 } as const;
+export interface Gaze {
+  x: number;
+  y: number;
+}
 export type CatState = "idle" | "blink" | "sleeping" | "waking" | "dragged";
 export type Action =
   | "pause"
@@ -36,8 +41,10 @@ export interface Channels {
   };
   "miau:hit-test": { request: boolean; response: void };
   "miau:changed": { request: void; response: Status };
+  "miau:gaze": { request: void; response: Gaze };
 }
 export interface Api {
+  subscribeGaze(callback: (gaze: Gaze) => void): () => void;
   status(): Promise<Status>;
   action(action: Action): Promise<Status>;
   drag(value: Channels["miau:drag"]["request"]): Promise<void>;

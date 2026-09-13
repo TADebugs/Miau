@@ -1,3 +1,4 @@
+import { startGaze } from "./gaze";
 import { startTimers } from "./timers";
 import {
   app,
@@ -7,14 +8,13 @@ import {
   screen,
   powerMonitor,
   globalShortcut,
-  type IpcMainInvokeEvent,
 } from "electron";
 import { CONFIG } from "../shared/config";
 import { CHANNELS, type Status } from "../shared/ipc";
 import { transition } from "../shared/state/catMachine";
 import { createWindow, reposition } from "./windows";
 import { loadSettings, saveSettings, type Settings } from "./storage";
-import { isAction, isDrag } from "./validation";
+import { isAction, isDrag, assertSender } from "./validation";
 let consoleWindow: BrowserWindow | undefined;
 let companion: BrowserWindow | undefined;
 let quitting = false;
@@ -64,19 +64,6 @@ function persist(): void {
       broadcast();
     });
 }
-function validateSender(
-  event: IpcMainInvokeEvent,
-  companionOnly = false,
-): void {
-  const allowed = companionOnly ? [companion] : [consoleWindow, companion];
-  if (
-    !allowed.some(
-      (win) => win && !win.isDestroyed() && win.webContents === event.sender,
-    ) ||
-    event.senderFrame !== event.sender.mainFrame
-  )
-    throw new Error("Forbidden sender");
-}
 function togglePause(paused: boolean): void {
   status.paused = paused;
   status.bubble = "";
@@ -87,11 +74,11 @@ function togglePause(paused: boolean): void {
 }
 function registerIpc(): void {
   ipcMain.handle(CHANNELS.status, (event) => {
-    validateSender(event);
+    assertSender(event, [consoleWindow, companion]);
     return status;
   });
   ipcMain.handle(CHANNELS.action, (event, value: unknown) => {
-    validateSender(event);
+    assertSender(event, [consoleWindow, companion]);
     if (!isAction(value)) throw new Error("Invalid action");
     switch (value) {
       case "pause":
@@ -125,12 +112,12 @@ function registerIpc(): void {
     return status;
   });
   ipcMain.handle(CHANNELS.hitTest, (event, value: unknown) => {
-    validateSender(event, true);
+    assertSender(event, [companion]);
     if (typeof value !== "boolean") throw new Error("Invalid hit test");
     companion?.setIgnoreMouseEvents(!value, { forward: true });
   });
   ipcMain.handle(CHANNELS.drag, (event, value: unknown) => {
-    validateSender(event, true);
+    assertSender(event, [companion]);
     if (!isDrag(value) || !companion) throw new Error("Invalid drag");
     if (value.phase === "start") {
       const [x, y] = companion.getPosition();
@@ -233,6 +220,12 @@ else {
           showBubble,
           broadcast,
         }),
+      );
+      timers.push(
+        startGaze(
+          () => companion,
+          () => status,
+        ),
       );
       broadcast();
     })
