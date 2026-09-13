@@ -1,0 +1,24 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f1e8;
+  color: #28362f;
+  font-family: ui-rounded, system-ui, sans-serif;
+}
+main {
+  padding: 48px;
+}
+h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 48px;
+}
+p {
+  line-height: 1.6;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}

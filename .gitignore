@@ -1,0 +1,12 @@
+node_modules/
+out/
+dist/
+release/
+.env
+.env.*
+*.p12
+*.mobileprovision
+*.plist.local
+.DS_Store
+playwright-report/
+test-results/
