@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { CONFIG } from "../shared/config";
 import { CHANNELS, type Status } from "../shared/ipc";
 const windows = new Set<BrowserWindow>();
+let quitting = false;
+app.on("before-quit", () => { quitting = true; });
 async function createWindow(companion: boolean): Promise<BrowserWindow> {
   const size = companion ? CONFIG.companion : CONFIG.console;
   const win = new BrowserWindow({
@@ -53,6 +55,7 @@ else {
       await createWindow(true);
     })
     .catch(() => {
+      if (quitting) return;
       dialog.showErrorBox(
         "Miau could not start",
         "Close Miau and try again. If this continues, rebuild the app.",

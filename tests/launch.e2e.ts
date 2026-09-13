@@ -6,6 +6,7 @@ test("M0 opens only the console and isolates both windows", async () => {
     await expect(
       page.getByRole("heading", { name: "A little company." }),
     ).toBeVisible();
+    await expect.poll(async () => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length)).toBe(2);
     const flags = await app.evaluate(({ BrowserWindow }) =>
       BrowserWindow.getAllWindows().map((win) => ({
         visible: win.isVisible(),
