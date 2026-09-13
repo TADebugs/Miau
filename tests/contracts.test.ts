@@ -14,6 +14,6 @@ describe("T0 security boundary", () => {
   it("exposes only one bridge object and never exposes raw ipc", () => {
     const source = readFileSync("src/preload/index.ts", "utf8");
     expect(source.match(/exposeInMainWorld/g)).toHaveLength(1);
-    expect(source).toContain("exposeInMainWorld('api', api)");
+    expect(source).toMatch(/exposeInMainWorld\(["']api["'],\s*api\)/);
   });
 });
