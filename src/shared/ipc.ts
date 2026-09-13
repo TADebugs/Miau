@@ -1,4 +1,5 @@
-// D06: implemented T0 capabilities only. No capture/key/model channel.
+import type { SetupCommand, SetupResult, SetupState } from "./setup";
+// D23: T0 plus console-only provider setup. No screen-capture or inference channel.
 export const CHANNELS = {
   status: "miau:status",
   action: "miau:action",
@@ -6,6 +7,8 @@ export const CHANNELS = {
   hitTest: "miau:hit-test",
   changed: "miau:changed",
   gaze: "miau:gaze",
+  setupStatus: "miau:setup-status",
+  setupCommand: "miau:setup-command",
 } as const;
 export interface Gaze {
   x: number;
@@ -29,6 +32,8 @@ export interface Status {
   persistenceError: boolean;
 }
 export interface Channels {
+  "miau:setup-status": { request: void; response: SetupState };
+  "miau:setup-command": { request: SetupCommand; response: SetupResult };
   "miau:status": { request: void; response: Status };
   "miau:action": { request: Action; response: Status };
   "miau:drag": {
@@ -44,6 +49,8 @@ export interface Channels {
   "miau:gaze": { request: void; response: Gaze };
 }
 export interface Api {
+  setupStatus(): Promise<SetupState>;
+  setupCommand(command: SetupCommand): Promise<SetupResult>;
   subscribeGaze(callback: (gaze: Gaze) => void): () => void;
   status(): Promise<Status>;
   action(action: Action): Promise<Status>;

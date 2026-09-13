@@ -1,6 +1,19 @@
 // D04, D05, D09: concrete T0 defaults; future model settings require contract review.
 export const CONFIG = {
   appId: "site.tanmaydesai.miau",
+  anthropicModelsUrl: "https://api.anthropic.com/v1/models?limit=1",
+  anthropicVersion: "2023-06-01",
+  providerTimeoutMs: 10_000,
+  providerResponseMaxBytes: 65_536,
+  apiKeyMinChars: 20,
+  apiKeyMaxChars: 512,
+  keyLastChars: 4,
+  modelNameMaxChars: 120,
+  modelListMaxItems: 50,
+  setupFile: "advice-settings.json",
+  keyFile: "anthropic-key.enc",
+  privateFileMode: 0o600,
+
   console: { width: 800, height: 600 },
   companion: { width: 180, height: 180, margin: 24 },
   dragThresholdPx: 4,

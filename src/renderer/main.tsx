@@ -1,3 +1,4 @@
+import { ProviderSetup } from "./console/ProviderSetup";
 import { CONFIG } from "../shared/config";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -126,7 +127,7 @@ function App() {
           miau<span>✳</span>
         </a>
         <span className="local-badge">
-          <i /> ON YOUR DESKTOP. ONLY.
+          <i /> YOUR DESKTOP COMPANION
         </span>
       </header>
       <section className="intro" id="home">
@@ -193,6 +194,7 @@ function App() {
           </button>
         </div>
       </section>
+      <ProviderSetup />
       <div className="help-row">
         <p>
           Drag your cat to a cozy spot. Click for a little hello.
@@ -220,8 +222,7 @@ function App() {
       )}
       <footer>
         <p>
-          <span aria-hidden="true">◈</span> Local only · No screen capture · No
-          model calls
+          <span aria-hidden="true">◈</span> No screen capture · Advice not connected
         </p>
         <button className="text-button" onClick={() => act("quit")}>
           Quit Miau

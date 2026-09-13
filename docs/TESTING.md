@@ -25,6 +25,15 @@ The lead waived the approximately week-long prerequisite under D21 in [gap decis
 
 Record dates, annoyance/bug observations and whether the cat remains worth keeping. Do not create productivity logs or scores. Capture permission flows and signing are separate future human checkpoints.
 
+
+## Optional setup checks (M3)
+
+Run `scripts/verify-m3.sh`. Tests cover encrypted-only writes, unavailable encryption, replacement failures, corrupt/locked key deletion, serialized operations, strict IPC, safe network errors, bounded local responses/activity, unauthorized companion access, setup UI and provider persistence. Verification never generates a response. Tests use generated fake credentials and mocked encryption/network; no live credential is required.
+
+- [ ] On macOS, save/restart/delete with real Keychain encryption and confirm no plaintext credential file.
+- [ ] With your own key, explicitly verify authentication, then delete it; never paste credentials into issues or test logs.
+- [ ] Check real local Ollama discovery, including no installed service.
+
 ## Not filled in
 
 Real monitor/permission QA, cursor interaction validation, measured idle memory/CPU baseline and release readiness remain pending. No week-long trial results are available; D21 removes that waiting requirement. A mock or unit test does not substitute for these observations.

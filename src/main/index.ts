@@ -1,3 +1,4 @@
+import { registerSetupIpc } from "./setup-ipc";
 import { startGaze } from "./gaze";
 import { startTimers } from "./timers";
 import {
@@ -160,6 +161,7 @@ else {
       }
       status.nudgesEnabled = settings.nudgesEnabled;
       registerIpc();
+      registerSetupIpc(directory(), () => consoleWindow);
       await createWindow(false, (win) => {
         consoleWindow = win;
       });
