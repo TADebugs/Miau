@@ -1,0 +1,133 @@
+.cat {
+  display: block;
+  overflow: visible;
+}
+.cat-shadow {
+  fill: #253629;
+  opacity: 0.1;
+}
+.cat-body {
+  fill: #687e68;
+  stroke: #3c5343;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.cat-tail {
+  fill: none;
+  stroke: #687e68;
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+.cat-chest {
+  fill: #d8dbbe;
+}
+.cat-ear {
+  fill: #c6b09b;
+}
+.cat-eyes,
+.cat-closed-eyes,
+.cat-whiskers,
+.cat-paws {
+  fill: none;
+  stroke: #263c2e;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.cat-face {
+  fill: #263c2e;
+  stroke: #263c2e;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+.cat-whiskers {
+  stroke-width: 1;
+  opacity: 0.6;
+}
+.cat-paws {
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+.cat-closed-eyes,
+.cat-snooze {
+  display: none;
+}
+.cat--sleeping .cat-eyes,
+.cat--blink .cat-eyes {
+  display: none;
+}
+.cat--sleeping .cat-closed-eyes,
+.cat--blink .cat-closed-eyes,
+.cat--sleeping .cat-snooze {
+  display: block;
+}
+.cat-snooze {
+  fill: #71816c;
+  font:
+    italic 15px Georgia,
+    serif;
+}
+.cat--dragged {
+  transform: rotate(-5deg);
+}
+.cat--waking .cat-eyes {
+  stroke-width: 4;
+}
+.companion-window {
+  background: transparent;
+  color-scheme: light;
+  overflow: hidden;
+}
+.companion {
+  width: 180px;
+  height: 180px;
+  position: relative;
+  user-select: none;
+}
+.cat-handle {
+  position: absolute;
+  bottom: 3px;
+  left: 24px;
+  width: 137px;
+  height: 105px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+.cat-handle:active {
+  cursor: grabbing;
+}
+.cat-handle .cat {
+  width: 100%;
+  height: 100%;
+}
+.speech {
+  position: absolute;
+  z-index: 2;
+  top: 3px;
+  left: 4px;
+  width: 172px;
+  max-height: 69px;
+  overflow: hidden;
+  font-size: 10px;
+  line-height: 1.35;
+  padding: 8px 10px;
+  color: #293c32;
+  background: #faf7ed;
+  border: 1px solid #b6bba9;
+  border-radius: 13px 13px 13px 4px;
+  box-shadow: 0 2px 4px #0001;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cat--sleeping .cat-body,
+  .cat--sleeping .cat-chest {
+    animation: breathe 4s ease-in-out infinite;
+    transform-origin: center bottom;
+  }
+  @keyframes breathe {
+    50% {
+      transform: scaleY(0.98);
+    }
+  }
+}

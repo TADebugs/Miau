@@ -1,20 +1,46 @@
 # Architecture
+For contributors: the implemented T0 companion and its trust boundaries.
 
-For contributors: current M0 trust boundaries.
+Status: Active · Last updated: 2026-09-13
 
-Status: Draft · Last updated: 2026-09-12
-
-Main creates one visible console and a hidden companion. Both are sandboxed. One preload bridge exposes typed T0 methods; M0 implements only status. No capture or provider implementation exists.
+Main owns window positioning, atomic settings writes, idle polling, pause, and timers. Sandboxed React renderers display the console and code-native SVG cat. The preload exposes only the typed T0 API. All handlers validate their main-frame sender; drag/hit-test also require the companion sender. Settings persist only position and nudge preference. No key, capture or model implementation exists.
 
 ```mermaid
 flowchart TB
- Console[Sandboxed console] --> API[Isolated preload: window.api]
- Companion[Sandboxed hidden companion] --> API
- API --> IPC[Main: validated status sender]
+ subgraph Sandboxed[Sandboxed renderers]
+  Console[Console controls]
+  Cat[SVG cat and text bubble]
+ end
+ Console --> Bridge[Isolated preload: window.api]
+ Cat --> Bridge
+ Bridge --> IPC[Main: sender and payload validation]
+ IPC --> Windows[Native window positioning]
+ IPC --> Settings[Atomic settings JSON]
+ Idle[OS idle time] --> Timers[Bounded timers]
+ Timers --> State[Pure T0 transitions]
+ State --> Bridge
 ```
 
-Sources: src/main/index.ts, src/preload/index.ts, src/shared/ipc.ts.
+```mermaid
+stateDiagram-v2
+ [*] --> idle
+ idle --> blink: BLINK
+ blink --> idle: SETTLED
+ idle --> sleeping: IDLE
+ blink --> sleeping: IDLE
+ waking --> sleeping: IDLE
+ sleeping --> waking: ACTIVITY
+ waking --> idle: SETTLED
+ idle --> dragged: DRAG_START
+ blink --> dragged: DRAG_START
+ sleeping --> dragged: DRAG_START
+ waking --> dragged: DRAG_START
+ dragged --> idle: DRAG_END
+```
+
+Pausing resets to idle and suppresses state transitions and nudges. The state test enumerates every state/event pair; ignored events preserve state. Drag positioning remains available while paused. CSS breathing honors reduced-motion preferences.
+
+Sources: src/main/{index,windows,storage,timers,validation}.ts; src/shared/state/catMachine.ts; src/preload/index.ts; src/renderer/companion/Cat.tsx.
 
 ## Not filled in
-
-State diagram: TODO(src/shared/state/catMachine.ts), M2. Capture sequence: TODO(src/main/capture/canCapture.ts), after the week-long T0 trial.
+Capture sequence: TODO(src/main/capture/canCapture.ts), after the T0 trial and safety implementation. Focused-app detection, provider setup, tray, login launch and release packaging remain deferred.

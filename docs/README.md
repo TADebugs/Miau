@@ -7,6 +7,8 @@ For contributors: implementation and review references.
 - [Dependencies](DEPENDENCIES.md): measured footprint.
 - [ADRs](adr/README.md): proposed lead-owned records.
 
+- [T0 trial](TESTING.md): automated checks and outstanding human checkpoints.
+
 ## Not filled in
 
 Design, testing, security and release docs arrive with corresponding features; privacy wording remains lead-owned.

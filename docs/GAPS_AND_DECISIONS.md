@@ -29,6 +29,16 @@ This record supersedes conflicting passages only as specified below. PRD exclusi
 | D19 | Art assets incomplete                                      | M0 honest skeleton. T0 cat may use locally authored code-native art; no downloaded asset licence assumptions. Sprite metadata verified when added.                                                                         | companion assets                                                    |
 | D20 | Git governance and review linkage                          | Feature branches, draft PRs, no main pushes/merges. Descriptions and review comments reference these IDs. Protection only claimed if verified.                                                                             | PR template and GitHub                                              |
 
+## Implementation amendments — 2026-09-13
+
+- **D02/D11:** under the lead's repeated instruction to continue, M1 companion and M2 animation/pacing are delivered together as a stacked draft after M0. Separate verification scripts preserve each checkpoint. No claim that milestone sequencing or the human trial was completed exactly as originally scheduled.
+- **D06/D09:** the T0 channel set now has implemented handlers. Config adds a 4px drag threshold and 100ms state-timer tick; the timer selects states and is not a JS frame-animation loop. Provider and permission contracts remain types only.
+- **D12:** atomic built-in filesystem writes replace the proposed electron-store for position and nudge preference, avoiding a new runtime dependency. No API key handling is included. Failed/corrupt reads show a bounded warning; writes are serialized and atomically renamed.
+- **D19:** authored SVG/CSS art replaces external sprite sheets for this trial. This deliberately defers sprite-sheet metadata/export tooling; no asset licensing assumption or fabricated sprite test is made.
+- **Review fixes:** startup errors, window readiness, transparent root painting, formatter-sensitive test, and array-valued drag phases were corrected. Tests now explicitly reject malformed drag phases. Main modules are split to stay within the 250-line guideline.
+- **Environment:** iCloud dataless files and low disk space prevented initial checks. Verification used /private/tmp/miau-build. Only task-generated duplicate dependencies were cleaned. The lead's .DS_Store change was never staged.
+
 ## Not filled in
 
 Empirical costs, final model IDs/pricing, capture API feasibility, real permissions, memory budget, final release criteria, signing execution, ADR Decision text, threat-model accepted risks and PRIVACY.md remain unavailable or lead-owned. TODO paths are not implemented claims.
+

@@ -1,4 +1,4 @@
-// D06: T0 capability names are reserved; only status is implemented in M0. No capture/key/model channel yet.
+// D06: implemented T0 capabilities only. No capture/key/model channel.
 export const CHANNELS = {
   status: "miau:status",
   action: "miau:action",

@@ -1,15 +1,37 @@
 import { test, expect, _electron as electron } from "@playwright/test";
-test("M0 opens only the console and isolates both windows", async () => {
-  const app = await electron.launch({ args: ["."] });
+import { mkdtemp, rm, readFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+test("T0 companion: isolated windows, interaction, validated IPC and persistence", async () => {
+  const profile = await mkdtemp(join(tmpdir(), "miau-e2e-"));
+  const launch = () =>
+    electron.launch({ args: [".", "--user-data-dir=" + profile] });
+  let app = await launch();
   try {
     const page = await app.firstWindow();
     await expect(
-      page.getByRole("heading", { name: "A little company." }),
+      page.getByRole("heading", { name: "Your quiet desk companion." }),
     ).toBeVisible();
-    await expect.poll(async () => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length)).toBe(2);
-    const flags = await app.evaluate(({ BrowserWindow }) =>
+    await expect
+      .poll(async () =>
+        app.evaluate(
+          ({ BrowserWindow }) => BrowserWindow.getAllWindows().length,
+        ),
+      )
+      .toBe(2);
+    await expect
+      .poll(async () =>
+        app.evaluate(
+          ({ BrowserWindow }) =>
+            BrowserWindow.getAllWindows().filter((win) => win.isVisible())
+              .length,
+        ),
+      )
+      .toBe(2);
+    const windows = await app.evaluate(({ BrowserWindow }) =>
       BrowserWindow.getAllWindows().map((win) => ({
         visible: win.isVisible(),
+        top: win.isAlwaysOnTop(),
         ...(
           win.webContents as unknown as {
             getLastWebPreferences(): {
@@ -21,18 +43,83 @@ test("M0 opens only the console and isolates both windows", async () => {
         ).getLastWebPreferences(),
       })),
     );
-    expect(flags).toHaveLength(2);
-    expect(flags.filter((item) => item.visible)).toHaveLength(1);
-    for (const item of flags) {
-      expect(item.contextIsolation).toBe(true);
-      expect(item.sandbox).toBe(true);
-      expect(item.nodeIntegration).toBe(false);
+    expect(windows.filter((w) => w.visible)).toHaveLength(2);
+    expect(windows.some((w) => w.top)).toBe(true);
+    for (const win of windows) {
+      expect(win.contextIsolation).toBe(true);
+      expect(win.sandbox).toBe(true);
+      expect(win.nodeIntegration).toBe(false);
     }
-    expect(await page.evaluate(() => typeof window.api.status)).toBe(
-      "function",
-    );
     expect(await page.evaluate(() => "require" in window)).toBe(false);
+    await page.getByRole("button", { name: "Pause", exact: false }).click();
+    expect(await page.evaluate(() => window.api.status())).toMatchObject({
+      paused: true,
+      state: "idle",
+    });
+    await page.getByRole("button", { name: "Wake up", exact: false }).click();
+    await page
+      .getByRole("switch", { name: "Gentle stretch reminders" })
+      .click();
+    await expect(page.getByRole("switch")).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    await expect(
+      page.evaluate(() => window.api.action("capture" as never)),
+    ).rejects.toThrow("Invalid action");
+    await expect(
+      page.evaluate(() =>
+        window.api.drag({ phase: "start", screenX: 0, screenY: 0 }),
+      ),
+    ).rejects.toThrow("Forbidden sender");
+    const cat = app
+      .windows()
+      .find((window) => window.url().includes("companion"))!;
+    expect(
+      await cat.evaluate(
+        () => getComputedStyle(document.documentElement).backgroundColor,
+      ),
+    ).toBe("rgba(0, 0, 0, 0)");
+    await cat.evaluate(async () => {
+      await window.api.drag({ phase: "start", screenX: 10, screenY: 10 });
+      await window.api.drag({ phase: "end", screenX: 50, screenY: 50 });
+      await window.api.action("pet");
+    });
+    await expect(
+      cat.getByRole("button", { name: "Dismiss message" }),
+    ).toHaveText("Happy to keep you company.");
+    await expect
+      .poll(
+        async () =>
+          JSON.parse(await readFile(join(profile, "settings.json"), "utf8"))
+            .nudgesEnabled,
+      )
+      .toBe(true);
+    const position = await app.evaluate(({ BrowserWindow }) =>
+      BrowserWindow.getAllWindows()
+        .find((win) => win.isAlwaysOnTop())!
+        .getPosition(),
+    );
+    await page.screenshot({ path: "/private/tmp/miau-console.png" });
+    await cat.screenshot({ path: "/private/tmp/miau-cat.png" });
+    await app.close();
+    app = await launch();
+    const reopened = await app.firstWindow();
+    await expect(reopened.getByRole("switch")).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    await expect
+      .poll(async () =>
+        app.evaluate(({ BrowserWindow }) =>
+          BrowserWindow.getAllWindows()
+            .find((win) => win.isAlwaysOnTop())
+            ?.getPosition(),
+        ),
+      )
+      .toEqual(position);
   } finally {
     await app.close();
+    await rm(profile, { recursive: true, force: true });
   }
 });

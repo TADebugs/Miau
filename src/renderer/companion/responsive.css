@@ -1,0 +1,48 @@
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e4e8d9;
+    --muted: #a6b0a0;
+    --paper: #202b24;
+    --line: #3b483b;
+    --panel: #303e31;
+    --accent: #829b70;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  .portrait-orbit {
+    background: #303e31;
+  }
+  .error {
+    color: #e8ad89;
+  }
+}
+@media (max-width: 560px) {
+  .console {
+    padding: 22px;
+  }
+  .intro {
+    gap: 12px;
+  }
+  .portrait .cat {
+    width: 150px;
+  }
+  .portrait-orbit {
+    width: 140px;
+    height: 140px;
+    top: 20px;
+  }
+  .local-badge {
+    letter-spacing: 0.5px;
+    font-size: 8px;
+  }
+  .setting p {
+    max-width: 230px;
+  }
+  footer {
+    align-items: start;
+  }
+}
+
+:root.companion-window {
+  background: transparent;
+}
