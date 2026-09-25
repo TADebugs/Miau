@@ -1,0 +1,72 @@
+.capture-controls {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  font-size: 12px;
+}
+.capture-controls > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.capture-controls > summary span {
+  margin-left: 8px;
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.capture-controls p {
+  font-size: 11px;
+  line-height: 1.65;
+  max-width: 580px;
+}
+.capture-controls label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+  font-size: 11px;
+}
+.capture-controls select,
+.capture-controls textarea {
+  display: block;
+  width: 100%;
+  max-width: 580px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 9px;
+  font: inherit;
+  margin-bottom: 10px;
+}
+.capture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px 0;
+}
+.capture-controls .pill-button {
+  display: inline-flex;
+}
+.capture-controls summary:focus-visible,
+.capture-controls select:focus-visible,
+.capture-controls textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.capture-consent {
+  width: min(520px, 90vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.capture-consent::backdrop {
+  background: #14241acf;
+}
+.capture-consent h2 {
+  font:
+    24px Georgia,
+    serif;
+}

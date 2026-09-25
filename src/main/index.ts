@@ -1,4 +1,4 @@
-import { registerSetupIpc } from "./setup-ipc";
+import { registerServices } from "./services";
 import { startGaze } from "./gaze";
 import { startTimers } from "./timers";
 import {
@@ -16,8 +16,9 @@ import { transition } from "../shared/state/catMachine";
 import { createWindow, reposition } from "./windows";
 import { loadSettings, saveSettings, type Settings } from "./storage";
 import { isAction, isDrag, assertSender } from "./validation";
-let consoleWindow: BrowserWindow | undefined;
-let companion: BrowserWindow | undefined;
+let consoleWindow: BrowserWindow | undefined,
+  companion: BrowserWindow | undefined;
+let capture: ReturnType<typeof registerServices> | undefined;
 let quitting = false;
 let settings: Settings = { nudgesEnabled: false };
 let status: Status = {
@@ -67,6 +68,7 @@ function persist(): void {
 }
 function togglePause(paused: boolean): void {
   status.paused = paused;
+  capture?.pauseChanged();
   status.bubble = "";
   drag = undefined;
   timing.sessionStart = Date.now();
@@ -161,7 +163,12 @@ else {
       }
       status.nudgesEnabled = settings.nudgesEnabled;
       registerIpc();
-      registerSetupIpc(directory(), () => consoleWindow);
+      capture = registerServices(
+        directory(),
+        () => consoleWindow,
+        () => companion,
+        () => status.paused,
+      );
       await createWindow(false, (win) => {
         consoleWindow = win;
       });
@@ -223,12 +230,11 @@ else {
           broadcast,
         }),
       );
-      timers.push(
-        startGaze(
-          () => companion,
-          () => status,
-        ),
+      const gaze = startGaze(
+        () => companion,
+        () => status,
       );
+      timers.push(gaze);
       broadcast();
     })
     .catch(() => {
