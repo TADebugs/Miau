@@ -1,6 +1,11 @@
+import type { CaptureCommand, CaptureResult, CaptureState } from "./capture";
 import type { SetupCommand, SetupResult, SetupState } from "./setup";
-// D23: T0 plus console-only provider setup. No screen-capture or inference channel.
+// D25: explicit window capture checks; no inference or image-return channel.
 export const CHANNELS = {
+  captureStatus: "miau:capture-status",
+  captureCommand: "miau:capture-command",
+  captureChanged: "miau:capture-changed",
+  captureReady: "miau:capture-ready",
   status: "miau:status",
   action: "miau:action",
   drag: "miau:drag",
@@ -32,6 +37,10 @@ export interface Status {
   persistenceError: boolean;
 }
 export interface Channels {
+  "miau:capture-status": { request: void; response: CaptureState };
+  "miau:capture-command": { request: CaptureCommand; response: CaptureResult };
+  "miau:capture-changed": { request: void; response: CaptureState };
+  "miau:capture-ready": { request: string; response: void };
   "miau:setup-status": { request: void; response: SetupState };
   "miau:setup-command": { request: SetupCommand; response: SetupResult };
   "miau:status": { request: void; response: Status };
@@ -49,6 +58,10 @@ export interface Channels {
   "miau:gaze": { request: void; response: Gaze };
 }
 export interface Api {
+  captureStatus(): Promise<CaptureState>;
+  captureCommand(command: CaptureCommand): Promise<CaptureResult>;
+  captureReady(token: string): Promise<void>;
+  subscribeCapture(callback: (state: CaptureState) => void): () => void;
   setupStatus(): Promise<SetupState>;
   setupCommand(command: SetupCommand): Promise<SetupResult>;
   subscribeGaze(callback: (gaze: Gaze) => void): () => void;
