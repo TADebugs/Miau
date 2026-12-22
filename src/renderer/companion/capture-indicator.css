@@ -1,0 +1,33 @@
+.capture-indicator {
+  position: absolute;
+  z-index: 20;
+  top: 1px;
+  left: 2px;
+  width: 176px;
+  padding: 7px;
+  background: #9c3218;
+  border: 2px solid #fff2d6;
+  color: white;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 5px #0005;
+}
+.capture-indicator strong {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.capture-indicator button {
+  margin-top: 3px;
+  border: 1px solid white;
+  border-radius: 4px;
+  padding: 3px 7px;
+  background: #fff2d6;
+  color: #64200f;
+  font-size: 11px;
+}
+.capture-indicator span {
+  display: block;
+  font-size: 9px;
+  margin-top: 3px;
+}

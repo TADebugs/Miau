@@ -1,3 +1,4 @@
+import type { BrowserWindow, IpcMainInvokeEvent } from "electron";
 import type { Action, Channels } from "../shared/ipc";
 export function isAction(value: unknown): value is Action {
   return (
@@ -27,4 +28,17 @@ export function isDrag(
     typeof data.screenY === "number" &&
     Number.isFinite(data.screenY)
   );
+}
+
+export function assertSender(
+  event: IpcMainInvokeEvent,
+  windows: (BrowserWindow | undefined)[],
+): void {
+  if (
+    !windows.some(
+      (win) => win && !win.isDestroyed() && win.webContents === event.sender,
+    ) ||
+    event.senderFrame !== event.sender.mainFrame
+  )
+    throw new Error("Forbidden sender");
 }

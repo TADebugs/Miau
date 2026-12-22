@@ -9,6 +9,10 @@ For contributors: implementation and review references.
 
 - [T0 trial](TESTING.md): automated checks and outstanding human checkpoints.
 
+
+- [CAPTURE.md](CAPTURE.md): development window check, limitations and manual setup.
+- [THREAT_MODEL.md](THREAT_MODEL.md): implemented boundaries and unresolved risks; acceptance remains lead-owned.
+
 ## Not filled in
 
 Design, testing, security and release docs arrive with corresponding features; privacy wording remains lead-owned.

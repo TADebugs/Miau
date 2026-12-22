@@ -1,3 +1,5 @@
+import { registerServices } from "./services";
+import { startGaze } from "./gaze";
 import { startTimers } from "./timers";
 import {
   app,
@@ -7,16 +9,16 @@ import {
   screen,
   powerMonitor,
   globalShortcut,
-  type IpcMainInvokeEvent,
 } from "electron";
 import { CONFIG } from "../shared/config";
 import { CHANNELS, type Status } from "../shared/ipc";
 import { transition } from "../shared/state/catMachine";
 import { createWindow, reposition } from "./windows";
 import { loadSettings, saveSettings, type Settings } from "./storage";
-import { isAction, isDrag } from "./validation";
-let consoleWindow: BrowserWindow | undefined;
-let companion: BrowserWindow | undefined;
+import { isAction, isDrag, assertSender } from "./validation";
+let consoleWindow: BrowserWindow | undefined,
+  companion: BrowserWindow | undefined;
+let capture: ReturnType<typeof registerServices> | undefined;
 let quitting = false;
 let settings: Settings = { nudgesEnabled: false };
 let status: Status = {
@@ -64,21 +66,9 @@ function persist(): void {
       broadcast();
     });
 }
-function validateSender(
-  event: IpcMainInvokeEvent,
-  companionOnly = false,
-): void {
-  const allowed = companionOnly ? [companion] : [consoleWindow, companion];
-  if (
-    !allowed.some(
-      (win) => win && !win.isDestroyed() && win.webContents === event.sender,
-    ) ||
-    event.senderFrame !== event.sender.mainFrame
-  )
-    throw new Error("Forbidden sender");
-}
 function togglePause(paused: boolean): void {
   status.paused = paused;
+  capture?.pauseChanged();
   status.bubble = "";
   drag = undefined;
   timing.sessionStart = Date.now();
@@ -87,11 +77,11 @@ function togglePause(paused: boolean): void {
 }
 function registerIpc(): void {
   ipcMain.handle(CHANNELS.status, (event) => {
-    validateSender(event);
+    assertSender(event, [consoleWindow, companion]);
     return status;
   });
   ipcMain.handle(CHANNELS.action, (event, value: unknown) => {
-    validateSender(event);
+    assertSender(event, [consoleWindow, companion]);
     if (!isAction(value)) throw new Error("Invalid action");
     switch (value) {
       case "pause":
@@ -125,12 +115,12 @@ function registerIpc(): void {
     return status;
   });
   ipcMain.handle(CHANNELS.hitTest, (event, value: unknown) => {
-    validateSender(event, true);
+    assertSender(event, [companion]);
     if (typeof value !== "boolean") throw new Error("Invalid hit test");
     companion?.setIgnoreMouseEvents(!value, { forward: true });
   });
   ipcMain.handle(CHANNELS.drag, (event, value: unknown) => {
-    validateSender(event, true);
+    assertSender(event, [companion]);
     if (!isDrag(value) || !companion) throw new Error("Invalid drag");
     if (value.phase === "start") {
       const [x, y] = companion.getPosition();
@@ -173,6 +163,12 @@ else {
       }
       status.nudgesEnabled = settings.nudgesEnabled;
       registerIpc();
+      capture = registerServices(
+        directory(),
+        () => consoleWindow,
+        () => companion,
+        () => status.paused,
+      );
       await createWindow(false, (win) => {
         consoleWindow = win;
       });
@@ -234,6 +230,11 @@ else {
           broadcast,
         }),
       );
+      const gaze = startGaze(
+        () => companion,
+        () => status,
+      );
+      timers.push(gaze);
       broadcast();
     })
     .catch(() => {

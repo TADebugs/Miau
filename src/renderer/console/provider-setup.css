@@ -1,0 +1,95 @@
+.provider-setup {
+  border-top: 1px solid var(--line);
+  margin: 4px 0 12px;
+  font-size: 12px;
+}
+.provider-setup > summary {
+  padding: 14px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.provider-setup > summary span {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 8px;
+}
+.provider-setup summary:focus-visible {
+  outline: 3px solid #b27d40;
+  outline-offset: 3px;
+}
+.setup-content {
+  padding: 0 0 14px;
+  max-width: 580px;
+}
+.setup-content p {
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.setup-content .error {
+  color: #a7492b;
+}
+.setup-label {
+  display: block;
+  font-size: 11px;
+  margin: 12px 0 7px;
+  font-weight: 600;
+}
+.setup-content select,
+.setup-content input {
+  width: 100%;
+  max-width: 400px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 10px;
+  font: inherit;
+}
+.setup-content input:focus-visible,
+.setup-content select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.setup-provider {
+  margin-top: 15px;
+  border-left: 2px solid var(--line);
+  padding-left: 16px;
+}
+.setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+.setup-content .pill-button {
+  display: inline-flex;
+  min-width: auto;
+}
+.setup-content ul {
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.setup-content .setup-warning {
+  color: var(--ink);
+  padding: 9px 12px;
+  background: var(--panel);
+  border-radius: 6px;
+}
+.setup-activity {
+  margin-top: 16px;
+}
+.setup-activity summary {
+  cursor: pointer;
+  font-size: 11px;
+}
+@media (prefers-color-scheme: dark) {
+  .setup-content .error {
+    color: #e8ad89;
+  }
+}

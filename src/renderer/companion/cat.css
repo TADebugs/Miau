@@ -131,3 +131,18 @@
     }
   }
 }
+
+.cat-eye-white {
+  fill: #e9ead3;
+  stroke: none;
+}
+.cat-pupils {
+  fill: #263c2e;
+  stroke: none;
+  transition: transform var(--gaze-duration) linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cat-pupils {
+    transition: none;
+  }
+}
