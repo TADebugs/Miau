@@ -1,3 +1,6 @@
+import { CaptureControls } from "./console/CaptureControls";
+import { CaptureIndicator } from "./companion/CaptureIndicator";
+import { ProviderSetup } from "./console/ProviderSetup";
 import { CONFIG } from "../shared/config";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -82,6 +85,7 @@ function App() {
   if (companion)
     return (
       <main className="companion" aria-label="Miau desktop companion">
+        <CaptureIndicator />
         {(status?.bubble || error) && (
           <button
             className="speech"
@@ -126,7 +130,7 @@ function App() {
           miau<span>✳</span>
         </a>
         <span className="local-badge">
-          <i /> ON YOUR DESKTOP. ONLY.
+          <i /> YOUR DESKTOP COMPANION
         </span>
       </header>
       <section className="intro" id="home">
@@ -193,6 +197,8 @@ function App() {
           </button>
         </div>
       </section>
+      <ProviderSetup />
+      <CaptureControls />
       <div className="help-row">
         <p>
           Drag your cat to a cozy spot. Click for a little hello.
@@ -220,8 +226,8 @@ function App() {
       )}
       <footer>
         <p>
-          <span aria-hidden="true">◈</span> Local only · No screen capture · No
-          model calls
+          <span aria-hidden="true">◈</span> Capture off until enabled · Advice
+          not connected
         </p>
         <button className="text-button" onClick={() => act("quit")}>
           Quit Miau

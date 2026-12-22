@@ -25,6 +25,28 @@ The lead waived the approximately week-long prerequisite under D21 in [gap decis
 
 Record dates, annoyance/bug observations and whether the cat remains worth keeping. Do not create productivity logs or scores. Capture permission flows and signing are separate future human checkpoints.
 
+
+## Optional setup checks (M3)
+
+Run `scripts/verify-m3.sh`. Tests cover encrypted-only writes, unavailable encryption, replacement failures, corrupt/locked key deletion, serialized operations, strict IPC, safe network errors, bounded local responses/activity, unauthorized companion access, setup UI and provider persistence. Verification never generates a response. Tests use generated fake credentials and mocked encryption/network; no live credential is required.
+
+- [ ] On macOS, save/restart/delete with real Keychain encryption and confirm no plaintext credential file.
+- [ ] With your own key, explicitly verify authentication, then delete it; never paste credentials into issues or test logs.
+- [ ] Check real local Ollama discovery, including no installed service.
+
+## M4a capture — manual checks (not claimed passed)
+
+Run `scripts/verify-m4.sh` for the gate, cancellation, native-protocol and consent UI tests. No automated test captures your windows or requests real OS permission.
+
+- [ ] Consent off/cancelled: no native permission prompt and no capture.
+- [ ] Explicit permission request: deny, then grant in System Settings; check helper/app attribution and relaunch if necessary.
+- [ ] Select a harmless test window: visible cat indicator precedes one capture; result says discarded; no advice/network request.
+- [ ] Password manager/bank/private-window titles are omitted. Unknown or untitled windows are denied. Change selected title/app identity before checking; capture is rejected.
+- [ ] Pause, disable and cancel while preparing/active; no result survives. Lock/suspend disables session capture.
+- [ ] Inspect full-screen Spaces, display unplug and cat obscuration: indicator must remain visible or the operation must fail closed.
+- [ ] Compare fresh user-data directory contents around capture: no image files. Native stdout must never be redirected to a file during real tests.
+- [ ] Quit/restart: capture, consent and custom blocklist edits reset. Confirm UI makes this clear.
+
 ## Not filled in
 
 Real monitor/permission QA, cursor interaction validation, measured idle memory/CPU baseline and release readiness remain pending. No week-long trial results are available; D21 removes that waiting requirement. A mock or unit test does not substitute for these observations.
