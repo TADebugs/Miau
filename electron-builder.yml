@@ -1,0 +1,8 @@
+appId: site.tanmaydesai.miau
+productName: Miau
+files:
+  - out/**/*
+  - package.json
+mac:
+  target: dir
+# No distributable signing or publishing is configured. Lead-owned at M9.

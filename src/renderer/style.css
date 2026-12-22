@@ -1,0 +1,227 @@
+@import "./companion/cat.css";
+
+:root {
+  color-scheme: light dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #293c32;
+  background: #f6f3eb;
+  font-synthesis: none;
+  --ink: #293c32;
+  --muted: #72776d;
+  --paper: #f6f3eb;
+  --line: #dddeda;
+  --panel: #eeeee5;
+  --accent: #466c50;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #b27d40;
+  outline-offset: 4px;
+}
+.console {
+  max-width: 1000px;
+  margin: auto;
+  padding: 26px 42px 20px;
+}
+header,
+footer,
+.setting,
+.help-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.wordmark {
+  color: var(--ink);
+  font-family: Georgia, serif;
+  font-size: 31px;
+  letter-spacing: -2px;
+  text-decoration: none;
+}
+.wordmark span {
+  color: #a47949;
+  font: 19px sans-serif;
+  margin-left: 4px;
+}
+.local-badge {
+  font-size: 9px;
+  letter-spacing: 1.35px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.local-badge i {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 28px;
+  padding: 29px 0 24px;
+}
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(35px, 5.4vw, 49px);
+  line-height: 1.02;
+  letter-spacing: -1.9px;
+  margin: 0 0 14px;
+}
+.lede {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+.portrait {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 210px;
+}
+.portrait .cat {
+  width: 205px;
+  height: 160px;
+  z-index: 1;
+}
+.portrait-orbit {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: #e6e9dd;
+  border-radius: 50%;
+  top: 3px;
+}
+.portrait span {
+  z-index: 1;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 9px;
+}
+.controls {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.setting {
+  padding: 17px 0;
+}
+.setting + .setting {
+  border-top: 1px solid var(--line);
+}
+h2 {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 5px;
+}
+.setting p,
+.help-row p,
+footer p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 0;
+}
+.pill-button {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 8px 14px;
+  min-width: 95px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 11px;
+}
+.pill-button:hover {
+  background: var(--panel);
+}
+.switch {
+  flex-shrink: 0;
+  width: 36px;
+  height: 22px;
+  background: #d2d7cf;
+  border: 0;
+  border-radius: 30px;
+  padding: 3px;
+}
+.switch span {
+  display: block;
+  height: 16px;
+  width: 16px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0002;
+}
+.switch--on {
+  background: var(--accent);
+}
+.switch--on span {
+  margin-left: 14px;
+}
+.help-row {
+  padding: 18px 0;
+}
+.text-button {
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.text-button:hover {
+  text-decoration: underline;
+}
+.text-button span {
+  margin-left: 8px;
+  font-size: 15px;
+}
+footer {
+  margin-top: 8px;
+}
+footer p {
+  font-size: 9px;
+}
+footer p span {
+  margin-right: 4px;
+}
+.error {
+  color: #9a482a;
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 4px 0;
+}
+.loading {
+  font-size: 11px;
+}
