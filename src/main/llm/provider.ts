@@ -1,4 +1,4 @@
-// D06: reserved main-only contract, no implementation before the T0 product gate.
+// Main-only inference contract. D21 waived the time gate; capture safety is still required.
 export interface AdviceResult {
   text: string;
   inputTokens: number;
